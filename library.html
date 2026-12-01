@@ -6,7 +6,7 @@
 
     <title>The Sanctuary Library · RastaAsian Sanctuary</title>
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=dec2026">
 
     <style>
         body {
@@ -43,12 +43,13 @@
             border-radius: 10px;
             margin: 0 auto 1rem;
             display: block;
-            background: rgba(10, 5, 20, 0.9);
-            box-shadow: 0 0 18px rgba(160, 120, 255, 0.45);
+            background: rgba(16, 8, 23, 0.92);
+            border: 1px solid rgba(213, 185, 120, 0.45);
+            box-shadow: 0 0 18px rgba(213, 185, 120, 0.25), 0 0 24px rgba(115, 31, 69, 0.25);
         }
 
         .library-page .book-meta {
-            color: #bfaee8;
+            color: #d5b978;
             font-size: 0.95rem;
             margin-bottom: 0.75rem;
         }
@@ -97,10 +98,10 @@
             box-sizing: border-box;
             width: 100%;
             padding: 0.7rem 0.85rem;
-            border: 1px solid rgba(191, 174, 232, 0.55);
+            border: 1px solid rgba(176, 141, 87, 0.48);
             border-radius: 8px;
-            color: #d9cdf3;
-            background: rgba(10, 5, 20, 0.75);
+            color: #e4d9ef;
+            background: rgba(16, 8, 23, 0.85);
             cursor: pointer;
             list-style: none;
             font-size: 0.9rem;
@@ -116,7 +117,7 @@
 
         .library-page .marketplace-menu summary::after {
             content: " ▾";
-            color: #bfaee8;
+            color: #d5b978;
         }
 
         .library-page .marketplace-menu[open] summary::after {
@@ -125,9 +126,9 @@
 
         .library-page .marketplace-menu summary:hover,
         .library-page .marketplace-menu summary:focus-visible {
-            border-color: #bfaee8;
-            background: rgba(45, 25, 75, 0.92);
-            box-shadow: 0 0 12px rgba(160, 120, 255, 0.3);
+            border-color: #d5b978;
+            background: rgba(84, 27, 61, 0.65);
+            box-shadow: 0 0 12px rgba(213, 185, 120, 0.28);
             outline: none;
         }
 
@@ -137,17 +138,17 @@
             gap: 0.45rem;
             margin-top: 0.6rem;
             padding: 0.65rem;
-            border: 1px solid rgba(191, 174, 232, 0.35);
+            border: 1px solid rgba(176, 141, 87, 0.38);
             border-radius: 8px;
-            background: rgba(10, 5, 20, 0.92);
+            background: rgba(10, 5, 18, 0.94);
         }
 
         .library-page .marketplace-links a {
             display: block;
             padding: 0.5rem 0.35rem;
             border-radius: 6px;
-            color: #d9cdf3;
-            background: rgba(80, 50, 115, 0.35);
+            color: #e4d9ef;
+            background: rgba(84, 27, 61, 0.35);
             text-decoration: none;
             font-size: 0.86rem;
             transition:
@@ -158,9 +159,9 @@
 
         .library-page .marketplace-links a:hover,
         .library-page .marketplace-links a:focus-visible {
-            color: #ffffff;
-            background: rgba(130, 90, 185, 0.55);
-            box-shadow: 0 0 8px rgba(160, 120, 255, 0.3);
+            color: #f4efe8;
+            background: rgba(115, 31, 69, 0.62);
+            box-shadow: 0 0 8px rgba(213, 185, 120, 0.25);
             outline: none;
         }
 
@@ -182,7 +183,7 @@
 
     <canvas
         id="visualizer-canvas"
-        style="width:100%;max-width:900px;height:260px;margin:2rem auto;border-radius:16px;background:rgba(10,5,20,.9);box-shadow:0 0 25px rgba(160,120,255,.5);">
+        style="width:100%;max-width:900px;height:260px;margin:2rem auto;border-radius:16px;background:rgba(16,8,23,.92);box-shadow:0 0 24px rgba(213,185,120,.35),0 0 36px rgba(115,31,69,.3);">
     </canvas>
 
     <!-- HEADER -->
