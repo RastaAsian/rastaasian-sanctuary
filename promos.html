@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>RastaAsian Sanctuary – Promos</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link rel="stylesheet" href="css/styles.css">
 
     <!-- Fade-in transition -->
@@ -12,46 +13,69 @@
             opacity: 0;
             transition: opacity 0.4s ease;
         }
+
         body.loaded {
             opacity: 1;
         }
     </style>
 
-    <!-- Your Vice City Neon Styles (unchanged) -->
+    <!-- December Promo Styles -->
     <style>
-        main, section, div, article, h1, h2, h3, p {
+        main,
+        section,
+        div,
+        article,
+        h1,
+        h2,
+        h3,
+        p {
             opacity: 1 !important;
             visibility: visible !important;
             transform: none !important;
         }
+
         main {
             padding-top: 40px;
         }
 
+        /* ========================================
+           GTA 6 FESTIVE PROMO
+           ======================================== */
+
         @keyframes viceNeonPulse {
             0% {
                 border-color: #ff2a85;
-                box-shadow: 0 0 15px rgba(255, 42, 133, 0.5),
-                            0 0 30px rgba(0, 240, 255, 0.3),
-                            inset 0 0 15px rgba(255, 42, 133, 0.2);
+                box-shadow:
+                    0 0 15px rgba(255, 42, 133, 0.5),
+                    0 0 30px rgba(0, 240, 255, 0.3),
+                    inset 0 0 15px rgba(255, 42, 133, 0.2);
             }
+
             50% {
                 border-color: #00f0ff;
-                box-shadow: 0 0 30px rgba(0, 240, 255, 0.8),
-                            0 0 50px rgba(255, 42, 133, 0.6),
-                            inset 0 0 25px rgba(0, 240, 255, 0.4);
+                box-shadow:
+                    0 0 30px rgba(0, 240, 255, 0.8),
+                    0 0 50px rgba(255, 42, 133, 0.6),
+                    inset 0 0 25px rgba(0, 240, 255, 0.4);
             }
+
             100% {
                 border-color: #ff2a85;
-                box-shadow: 0 0 15px rgba(255, 42, 133, 0.5),
-                            0 0 30px rgba(0, 240, 255, 0.3),
-                            inset 0 0 15px rgba(255, 42, 133, 0.2);
+                box-shadow:
+                    0 0 15px rgba(255, 42, 133, 0.5),
+                    0 0 30px rgba(0, 240, 255, 0.3),
+                    inset 0 0 15px rgba(255, 42, 133, 0.2);
             }
         }
 
         .gta6-vice-card {
             position: relative;
-            background: linear-gradient(135deg, rgba(20, 10, 30, 0.95), rgba(40, 10, 50, 0.95));
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(20, 10, 30, 0.97),
+                    rgba(40, 10, 50, 0.97)
+                );
             border: 2px solid #ff2a85;
             border-radius: 16px;
             padding: 24px;
@@ -61,7 +85,7 @@
         }
 
         .gta6-vice-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-6px) !important;
         }
 
         .gta6-vice-card h3 {
@@ -69,8 +93,14 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1px;
-            background: linear-gradient(90deg, #ff2a85, #ff7300, #00f0ff);
+            background: linear-gradient(
+                90deg,
+                #ff2a85,
+                #ff7300,
+                #00f0ff
+            );
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 12px;
             text-shadow: 0 0 12px rgba(255, 42, 133, 0.5);
@@ -78,7 +108,11 @@
 
         .vice-badge {
             display: inline-block;
-            background: linear-gradient(90deg, #ff2a85, #9b00e8);
+            background: linear-gradient(
+                90deg,
+                #ff2a85,
+                #9b00e8
+            );
             color: #ffffff;
             font-size: 0.75rem;
             font-weight: 700;
@@ -96,7 +130,9 @@
             overflow: hidden;
             border: 1px solid rgba(0, 240, 255, 0.5);
             margin: 12px 0 18px 0;
-            box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.3);
+            box-shadow:
+                inset 0 0 15px rgba(0, 240, 255, 0.3),
+                0 0 18px rgba(255, 42, 133, 0.2);
         }
 
         .promo-glow-image {
@@ -104,11 +140,14 @@
             height: auto;
             display: block;
             border-radius: 10px;
-            transition: filter 0.3s ease;
+            transition:
+                filter 0.3s ease,
+                transform 0.3s ease;
         }
 
         .gta6-vice-card:hover .promo-glow-image {
             filter: brightness(1.1) contrast(1.05);
+            transform: scale(1.01) !important;
         }
 
         .vice-price {
@@ -129,7 +168,11 @@
             display: inline-block;
             margin-top: 14px;
             padding: 10px 22px;
-            background: linear-gradient(90deg, #ff2a85, #00f0ff);
+            background: linear-gradient(
+                90deg,
+                #ff2a85,
+                #00f0ff
+            );
             color: #0d0614 !important;
             font-weight: 800;
             text-transform: uppercase;
@@ -137,13 +180,179 @@
             border-radius: 8px;
             text-decoration: none;
             box-shadow: 0 0 15px rgba(255, 42, 133, 0.5);
-            transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+            transition:
+                background 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.2s ease;
         }
 
-        .vice-btn:hover {
-            background: linear-gradient(90deg, #00f0ff, #ff2a85);
+        .vice-btn:hover,
+        .vice-btn:focus-visible {
+            background: linear-gradient(
+                90deg,
+                #00f0ff,
+                #ff2a85
+            );
             box-shadow: 0 0 25px rgba(0, 240, 255, 0.8);
-            transform: scale(1.03);
+            transform: scale(1.03) !important;
+            outline: none;
+        }
+
+        /* ========================================
+           DECEMBER DYSON RESET
+           ======================================== */
+
+        @keyframes dysonChristmasGlow {
+            0% {
+                border-color: rgba(125, 75, 175, 0.75);
+                box-shadow:
+                    0 0 18px rgba(120, 70, 170, 0.35),
+                    0 0 30px rgba(110, 20, 60, 0.2);
+            }
+
+            50% {
+                border-color: rgba(190, 155, 95, 0.9);
+                box-shadow:
+                    0 0 30px rgba(190, 155, 95, 0.45),
+                    0 0 45px rgba(90, 35, 130, 0.35);
+            }
+
+            100% {
+                border-color: rgba(125, 75, 175, 0.75);
+                box-shadow:
+                    0 0 18px rgba(120, 70, 170, 0.35),
+                    0 0 30px rgba(110, 20, 60, 0.2);
+            }
+        }
+
+        .dyson-december-card {
+            position: relative;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(8, 5, 15, 0.98),
+                    rgba(38, 14, 42, 0.97),
+                    rgba(45, 12, 28, 0.96)
+                );
+            border: 2px solid rgba(125, 75, 175, 0.8);
+            border-radius: 16px;
+            padding: 24px;
+            overflow: hidden;
+            animation: dysonChristmasGlow 3s infinite ease-in-out;
+            transition: transform 0.3s ease;
+        }
+
+        .dyson-december-card:hover {
+            transform: translateY(-6px) !important;
+        }
+
+        .dyson-december-card h3 {
+            color: #e7d2a2;
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            text-shadow:
+                0 0 10px rgba(180, 130, 220, 0.45),
+                0 0 18px rgba(190, 155, 95, 0.25);
+        }
+
+        .dyson-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+            border-radius: 20px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #3b174f,
+                    #721d3e,
+                    #8e703a
+                );
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            box-shadow: 0 0 12px rgba(130, 75, 165, 0.4);
+        }
+
+        .dyson-december-card .promo-glow-image-wrap {
+            border-color: rgba(190, 155, 95, 0.55);
+            box-shadow:
+                inset 0 0 18px rgba(110, 60, 150, 0.3),
+                0 0 20px rgba(190, 155, 95, 0.15);
+        }
+
+        .dyson-december-card:hover .promo-glow-image {
+            filter: brightness(1.08) contrast(1.04);
+            transform: scale(1.01) !important;
+        }
+
+        .dyson-tagline {
+            color: #e5d9ef;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .dyson-december-card p {
+            color: #ded3e7;
+            line-height: 1.65;
+            font-size: 0.95rem;
+        }
+
+        .dyson-btn {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            background:
+                linear-gradient(
+                    90deg,
+                    #542064,
+                    #8b244b,
+                    #b18b4c
+                );
+            color: #ffffff !important;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(110, 60, 150, 0.4);
+            transition:
+                background 0.3s ease,
+                box-shadow 0.3s ease,
+                transform 0.2s ease;
+        }
+
+        .dyson-btn:hover,
+        .dyson-btn:focus-visible {
+            background:
+                linear-gradient(
+                    90deg,
+                    #b18b4c,
+                    #8b244b,
+                    #542064
+                );
+            box-shadow: 0 0 24px rgba(190, 155, 95, 0.45);
+            transform: scale(1.03) !important;
+            outline: none;
+        }
+
+        /* ========================================
+           DECEMBER SMALL PROMO CARDS
+           ======================================== */
+
+        .december-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .december-card h3 {
+            color: #d9c7ef;
+        }
+
+        .december-card strong {
+            color: #ffffff;
         }
     </style>
 </head>
@@ -151,9 +360,14 @@
 <body class="sanctuary-body">
 
     <!-- Persistent Audio + Visualizer -->
-    <audio id="audio-player" src="css/audio/$UICIDEBOY$ - Carried Away (Lyrics) ft. Night Lovell - Rap City (128k).mp3" autoplay></audio>
+    <audio
+        id="audio-player"
+        src="css/audio/$UICIDEBOY$ - Carried Away (Lyrics) ft. Night Lovell - Rap City (128k).mp3"
+        autoplay>
+    </audio>
 
-    <canvas id="visualizer-canvas"
+    <canvas
+        id="visualizer-canvas"
         style="
             width: 100%;
             max-width: 900px;
@@ -165,144 +379,366 @@
         ">
     </canvas>
 
-    <!-- Header -->
+
+    <!-- HEADER -->
     <header class="site-header">
+
         <div class="header-inner">
+
             <a href="index.html" class="logo-wrap">
-                <img src="css/images/rastaasian-sanctuary-logo.png" alt="RastaAsian Sanctuary Logo" class="site-logo">
-                <span class="logo-text">RastaAsian Sanctuary</span>
+
+                <img
+                    src="css/images/rastaasian-sanctuary-logo.png"
+                    alt="RastaAsian Sanctuary Logo"
+                    class="site-logo">
+
+                <span class="logo-text">
+                    RastaAsian Sanctuary
+                </span>
+
             </a>
 
-            <input type="checkbox" id="nav-toggle" class="nav-toggle">
-            <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+            <input
+                type="checkbox"
+                id="nav-toggle"
+                class="nav-toggle"
+                aria-label="Toggle navigation menu">
 
-            <nav class="main-nav">
+            <label
+                for="nav-toggle"
+                class="nav-toggle-label">
+                <span></span>
+            </label>
+
+            <nav
+                class="main-nav"
+                aria-label="Main navigation">
+
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="games.html">Games</a>
                 <a href="setup.html">Setup</a>
                 <a href="events.html">Events</a>
                 <a href="services.html">Services</a>
-                <a href="promos.html" class="active">Promos</a>
+                <a
+                    href="promos.html"
+                    class="active"
+                    aria-current="page">
+                    Promos
+                </a>
                 <a href="library.html">Library</a>
                 <a href="contact.html">Contact</a>
+
             </nav>
+
         </div>
+
         <div class="gothic-ornament">✦</div>
+
     </header>
+
 
     <main>
 
         <!-- HERO -->
         <section class="hero hybrid-hero">
+
             <div class="hero-card glow-card">
-                <h1>Current Promos</h1>
-                <p>Seasonal deals, hype drops, countdown events, and limited-time specials.</p>
+
+                <h1>December in the Sanctuary 🎄🖤</h1>
+
+                <p>
+                    Holiday chaos, winter resets, gaming specials,
+                    tech rescues, and limited-time Sanctuary drops.
+                </p>
+
             </div>
+
         </section>
+
 
         <div class="gothic-ornament">❖</div>
 
+
         <!-- PROMO GRID -->
-        <section class="home-section" style="text-align: center;">
-            <h2>Featured Promotions</h2>
+        <section
+            class="home-section"
+            style="text-align: center;">
+
+            <h2>Featured December Promotions</h2>
+
             <p class="section-intro">
-                All active Sanctuary promos — updated as new events, countdowns, and specials go live.
+                Dark nights, festive chaos, clean tech, and a little
+                Sanctuary magic. Here's what's happening this December.
             </p>
+
 
             <div class="pillars-grid centered-grid">
 
-                <!-- GTA 6 VICE CITY PROMO -->
+
+                <!-- =========================================
+                     GTA 6 IS HERE PROMO
+                     ========================================= -->
+
                 <article class="gta6-vice-card">
-                    <span class="vice-badge">Limited Time drop 🌴</span>
-                    <h3>GTA VI Countdown Promo 🔥🎮</h3>
-                    
+
+                    <span class="vice-badge">
+                        GTA 6 Is Here 🎮🔥
+                    </span>
+
+                    <h3>
+                        GTA 6 Is Here: Bust the Dust! 🎮🎄
+                    </h3>
+
+
                     <div class="promo-glow-image-wrap">
-                        <img src="css/images/gta6-console-promo.png" alt="GTA VI Promo" class="promo-glow-image">
+
+                        <img
+                            src="css/images/festtivegta6.jpeg"
+                            alt="Festive GTA 6 console cleaning promotion"
+                            class="promo-glow-image">
+
                     </div>
 
-                    <div class="vice-price">$80 Deep Console Clean · Same Day Pickup</div>
-                    
+
+                    <div class="vice-price">
+                        $80 Deep Console Clean · Same Day Pickup
+                    </div>
+
+
                     <p>
-                        Seton SE Location<br>
-                        Dust Removal · Fan Detailing · Quiet Performance<br>
-                        <strong>Get your rig silent and ready before Vice City drops!</strong>
+                        Seton SE · Calgary
+                        <br><br>
+
+                        Dust &amp; Debris Removal
+                        <br>
+                        Fan &amp; Vent Deep Detailing
+                        <br>
+                        Quiet &amp; Cool Performance
+                        <br><br>
+
+                        <strong>
+                            GTA 6 is here. Don't let a dusty,
+                            overheating console ruin the fucking moment.
+                            🎮🔥
+                        </strong>
                     </p>
-                    
-                    <a href="contact.html" class="vice-btn">Book Your Cleaning →</a>
+
+
+                    <a
+                        href="contact.html"
+                        class="vice-btn">
+                        Book Your Console Clean →
+                    </a>
+
                 </article>
 
-                <!-- DYSON PROMO -->
-                <article class="pillar-card glow-card">
-                    <h3>Dyson Deep Clean Special ✨</h3>
+
+                <!-- =========================================
+                     DECEMBER DYSON RESET
+                     ========================================= -->
+
+                <article class="dyson-december-card">
+
+                    <span class="dyson-badge">
+                        December Reset ❄️✨
+                    </span>
+
+                    <h3>
+                        December Dyson Reset ❄️🖤
+                    </h3>
+
+
+                    <div class="promo-glow-image-wrap">
+
+                        <img
+                            src="css/images/dyson reset.jpeg"
+                            alt="December Dyson Reset Gothic Christmas promotion"
+                            class="promo-glow-image">
+
+                    </div>
+
+
+                    <div class="dyson-tagline">
+                        Your Dyson Has Seen Some Shit.
+                    </div>
+
+
                     <p>
-                        Full teardown · Motor cleaning · Filter restoration<br>
-                        Perfect for fall reset season.
+                        Give it the reset it deserves.
+                        <br><br>
+
+                        Deep Cleaning · Filter Care · Detailing
+                        <br>
+                        Seton SE · Calgary
+                        <br><br>
+
+                        <strong>
+                            A proper deep clean for the vacuum that's been
+                            quietly dealing with dust, hair, cat fur,
+                            and whatever the hell else your floors threw at it.
+                        </strong>
                     </p>
-                    <a href="services.html" class="text-link">View Dyson services →</a>
+
+
+                    <a
+                        href="services.html"
+                        class="dyson-btn">
+                        View Dyson Services →
+                    </a>
+
                 </article>
 
-                <!-- TECH SUPPORT PROMO -->
-                <article class="pillar-card glow-card">
-                    <h3>Tech Support Autumn Deal 🍂</h3>
+
+                <!-- =========================================
+                     HOLIDAY TECH RESCUE
+                     ========================================= -->
+
+                <article class="pillar-card glow-card december-card">
+
+                    <h3>
+                        Holiday Tech Rescue 🎄💻
+                    </h3>
+
                     <p>
-                        Calm, patient troubleshooting for laptops, PCs, phones, and home tech.<br>
-                        ND-friendly, zero judgment.
+                        New gadget being weird?
+                        Laptop acting possessed?
+                        Something suddenly refusing to connect?
+                        <br><br>
+
+                        Calm, patient troubleshooting for laptops,
+                        PCs, phones, and home tech.
+                        <br><br>
+
+                        <strong>
+                            Neurodivergent-friendly · Zero judgment ·
+                            No tech-shaming
+                        </strong>
                     </p>
-                    <a href="services.html" class="text-link">Explore tech support →</a>
+
+                    <a
+                        href="services.html"
+                        class="text-link">
+                        Explore Tech Support →
+                    </a>
+
                 </article>
 
-                <!-- GAMING PROMO -->
-                <article class="pillar-card glow-card">
-                    <h3>Night Owl Gaming Companion 🦉</h3>
+
+                <!-- =========================================
+                     DECEMBER AFTER DARK
+                     ========================================= -->
+
+                <article class="pillar-card glow-card december-card">
+
+                    <h3>
+                        December After Dark 🦉🌙
+                    </h3>
+
                     <p>
-                        Cozy co-op sessions · Anxiety-friendly · No toxicity<br>
-                        Perfect for late-night October vibes.
+                        Cozy late-night gaming, GTA chaos, music,
+                        chatting, and somewhere to escape the holiday
+                        noise for a while.
+                        <br><br>
+
+                        Anxiety-friendly · No toxicity ·
+                        Neurodivergent-friendly
+                        <br><br>
+
+                        <strong>
+                            Festive, exhausted, chaotic, cozy,
+                            or somewhere in between.
+                            Come exactly as you are.
+                        </strong>
                     </p>
-                    <a href="games.html" class="text-link">Join the Night Owls →</a>
+
+                    <a
+                        href="games.html"
+                        class="text-link">
+                        Join the Night Owls →
+                    </a>
+
                 </article>
+
 
             </div>
+
         </section>
+
 
         <div class="gothic-ornament">❖</div>
 
-        <!-- EXTRA PROMO SECTION -->
-        <section class="home-section" style="text-align: center;">
-            <h2>Seasonal & Limited-Time Offers</h2>
-            <p>
-                New promos appear throughout the month — check back often for fresh drops.
+
+        <!-- DECEMBER SECTION -->
+        <section
+            class="home-section"
+            style="text-align: center;">
+
+            <h2>
+                Holiday Chaos After Dark 🎄🌙
+            </h2>
+
+            <p class="section-intro">
+                December can be festive, loud, exhausting, cozy,
+                overstimulating, hilarious, and a whole fucking lot.
+                The Sanctuary is here for all of it.
+                Check back throughout the month for new drops,
+                specials, gaming nights, and whatever chaos comes next.
             </p>
+
         </section>
+
+
+        <div class="gothic-ornament">❖</div>
 
     </main>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
     <footer class="site-footer">
-        <div class="gothic-ornment">✦</div>
-        <p>&copy; <span id="year"></span> RastaAsian Sanctuary · Built with chaos, comfort, and charisma.</p>
-        <p class="footer-links">
-            <a href="promos.html">Promos</a> ·
-            <a href="services.html">Services</a> ·
-            <a href="contact.html">Contact</a> ·
-            <a href="games.html">Night Owls</a>
+
+        <div class="gothic-ornament">✦</div>
+
+        <p>
+            &copy;
+            <span id="year"></span>
+            RastaAsian Sanctuary ·
+            Built with chaos, comfort, and charisma.
         </p>
+
+        <p class="footer-links">
+
+            <a href="promos.html">Promos</a>
+            ·
+            <a href="services.html">Services</a>
+            ·
+            <a href="contact.html">Contact</a>
+            ·
+            <a href="games.html">Night Owls</a>
+
+        </p>
+
     </footer>
 
-    <!-- Year -->
+
+    <!-- YEAR -->
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
     </script>
 
-    <!-- Bats -->
+
+    <!-- BATS -->
     <script src="bats.js"></script>
 
-    <!-- Visualizer -->
+
+    <!-- VISUALIZER -->
     <script src="visualizer.js"></script>
 
-    <!-- Fade-in activation -->
+
+    <!-- FADE-IN ACTIVATION -->
     <script>
-        window.addEventListener("DOMContentLoaded", () => {
+        window.addEventListener("DOMContentLoaded", function () {
             document.body.classList.add("loaded");
         });
     </script>
