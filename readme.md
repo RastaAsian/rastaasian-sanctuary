@@ -60,10 +60,16 @@ Events
 
 Services & Pricing
 
+Promos
+
+Library
+
+Amazon Picks
+
 Contact
 
 📁 Project Structure
-Code
+```text
 /css
    styles.css
    /images
@@ -77,38 +83,5 @@ Code
    events.html
    services.html
    contact.html
+sanctuary-amazon-picks.html
 index.html       (SPA shell)
-🛠️ Tech Stack
-HTML5 — semantic, clean, hand‑written
-
-CSS3 — custom gothic theme, animations, responsive layout
-
-JavaScript (Vanilla) — SPA routing, transitions, audio control
-
-No frameworks — no React, Vue, Bootstrap, or templates
-
-No generators — every component is hand‑crafted
-
-💜 About the Creator
-RastaAsian Sanctuary is built by Desiree, a hybrid UX/UI Designer, Front‑End Developer, and gaming creator based in Calgary, Alberta.
-
-The Sanctuary blends:
-
-Neurodivergent‑friendly design
-
-Immersive branding
-
-Calm, intentional UX
-
-Cozy late‑night gaming vibes
-
-A digital refuge for Night Owls, creatives, gamers, and anyone who wants a space that feels safe, calm, and real.
-
-📬 Contact
-Email: rastaasiansanctuary@gmail.com
-
-Instagram: @rastaasiansanctuary
-
-Twitch: https://twitch.tv/rastaasian
-
-Calendly: Book sessions anytime
