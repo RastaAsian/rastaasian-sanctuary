@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Amazon Picks · RastaAsian Sanctuary</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/styles.css?v=dec2026">
+    <link rel="stylesheet" href="css/styles.css?v=jan2027">
 
     <!-- Fade-in + Picks Grid + Market Selector + Mobile Styling -->
     <style>
@@ -90,6 +90,25 @@
 
         .storefront-cta-wrap {
             margin: 1.15rem 0 0.5rem;
+        }
+
+        /* Bottom Storefront Banner Card */
+        .storefront-banner {
+            max-width: 820px;
+            margin: 0 auto 3rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .storefront-banner h2 {
+            margin: 0 0 0.65rem;
+        }
+
+        .storefront-banner p {
+            max-width: 600px;
+            margin: 0 auto 1.25rem;
+            line-height: 1.6;
+            opacity: 0.9;
         }
 
         /* Affiliate Disclosure & Disclaimer */
@@ -288,7 +307,8 @@
                 padding: 0.5rem 0.9rem;
             }
 
-            .storefront-cta-wrap .btn-primary {
+            .storefront-cta-wrap .btn-primary,
+            .storefront-banner .btn-primary {
                 width: 100%;
                 display: block;
                 text-align: center;
@@ -315,6 +335,11 @@
                 grid-template-columns: 1fr;
                 gap: 1.25rem;
                 padding: 0 0.85rem;
+            }
+
+            .storefront-banner {
+                margin: 0 0.85rem 2.5rem;
+                padding: 1.5rem 1rem;
             }
         }
     </style>
@@ -378,8 +403,8 @@
                 </div>
 
                 <div class="storefront-cta-wrap">
-                    <a id="heroStoreBtn" href="https://www.amazon.ca/gp/yourstore/home?&linkCode=ll2&tag=rastaasiansan-20&linkId=30ba4a37c17ad33b99183fb6e4a513ff&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="btn-primary">
-                        Shop on Amazon.ca &rarr;
+                    <a id="heroStoreBtn" href="https://www.amazon.ca/shop/rastaasiansan?creatorsDisableRedirect=true&amp;ar_su=https%3A%2F%2Fa.co%2Fd%2F08p7B5cT&amp;ar_mt=STATIC_URL_PAGE&amp;ccs_id=61988456-d49e-4c8c-bbb8-aa2460255c83&amp;linkCode=ll2&amp;tag=rastaasiansan-20&amp;linkId=ac57e2e36a486528a77ea24f1e824846&amp;ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="btn-primary">
+                        Visit My Amazon Storefront &rarr;
                     </a>
                 </div>
 
@@ -411,12 +436,21 @@
 
         <div class="gothic-ornament slide-up">❖</div>
 
+        <!-- Full Amazon Storefront CTA Banner -->
+        <section class="content-card glow-card slide-up storefront-banner">
+            <h2>Want the Full Curated List?</h2>
+            <p>Browse every idea list, seasonal drop, and Sanctuary favourite all in one spot on my official Amazon Storefront.</p>
+            <a href="https://www.amazon.ca/shop/rastaasiansan?creatorsDisableRedirect=true&amp;ar_su=https%3A%2F%2Fa.co%2Fd%2F08p7B5cT&amp;ar_mt=STATIC_URL_PAGE&amp;ccs_id=61988456-d49e-4c8c-bbb8-aa2460255c83&amp;linkCode=ll2&amp;tag=rastaasiansan-20&amp;linkId=ac57e2e36a486528a77ea24f1e824846&amp;ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="btn-primary">
+                Shop the Full Amazon.ca Storefront &rarr;
+            </a>
+        </section>
+
     </main>
 
     <!-- Footer -->
     <footer class="site-footer">
         <div class="gothic-ornament">✦</div>
-        <p>&copy; <span id="year"></span> RastaAsian Sanctuary · Built with chaos, comfort, and charisma.</p>
+        <p>&copy; <span id="year"></span> RastaAsian Sanctuary · Built from the ground up with the collaboration of AI.</p>
         <p class="footer-links">
             <a href="index.html">Home</a> ·
             <a href="services.html">Services</a> ·
@@ -435,11 +469,12 @@
     <script src="bats.js"></script>
 
     <!-- Visualizer -->
-    <script src="visualizer.js"></script>
+    <script src="visualizer.js?v=jan2027"></script>
 
     <!-- Amazon Picks Data & Renderer -->
     <script>
         const AFFILIATE_TAG = "rastaasiansan-20";
+        const CA_STOREFRONT_URL = "https://www.amazon.ca/shop/rastaasiansan?creatorsDisableRedirect=true&ar_su=https%3A%2F%2Fa.co%2Fd%2F08p7B5cT&ar_mt=STATIC_URL_PAGE&ccs_id=61988456-d49e-4c8c-bbb8-aa2460255c83&linkCode=ll2&tag=rastaasiansan-20&linkId=ac57e2e36a486528a77ea24f1e824846&ref_=as_li_ss_tl";
 
         const MARKETS = {
             ca: { domain: "amazon.ca", label: "Amazon.ca" },
@@ -659,8 +694,13 @@
 
         function updateHeroButton(marketKey) {
             const market = MARKETS[marketKey] || MARKETS.ca;
-            heroStoreBtn.textContent = `Shop on ${market.label} →`;
-            heroStoreBtn.href = `https://www.${market.domain}/gp/yourstore/home?tag=${AFFILIATE_TAG}`;
+            if (marketKey === "ca") {
+                heroStoreBtn.textContent = "Visit My Amazon Storefront →";
+                heroStoreBtn.href = CA_STOREFRONT_URL;
+            } else {
+                heroStoreBtn.textContent = `Shop on ${market.label} →`;
+                heroStoreBtn.href = `https://www.${market.domain}/gp/yourstore/home?tag=${AFFILIATE_TAG}`;
+            }
         }
 
         function renderPicks() {

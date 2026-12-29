@@ -1,10 +1,10 @@
 /* ============================================================
-   RASTAASIAN SANCTUARY — MUSIC + VISUALIZER (mobile-friendly)
+   RASTAASIAN SANCTUARY - MUSIC + VISUALIZER (mobile-friendly)
 - Floating music orb (play / pause) on every page
 - Starts on the first tap/click (phones block silent autoplay)
 - Remembers play state + position between pages
 - Visualizer is optional (only runs if the page has the canvas)
-- Subtle December snow + warm/icy white Christmas twinkle lights
+- Subtle New Year sparkles, 4-point glints & rising champagne shimmer
    ============================================================ */
 
 (function () {
@@ -18,7 +18,7 @@
     const ctx = canvas ? canvas.getContext("2d") : null;
 
     const titleEl = document.getElementById("track-title");
-    if (titleEl) titleEl.textContent = "$UICIDEBOY$ & Night Lovell – Carried Away";
+    if (titleEl) titleEl.textContent = "$UICIDEBOY$ & Night Lovell - Carried Away";
     const spotifyEl = document.getElementById("spotify-link");
     if (spotifyEl) spotifyEl.href =
         "https://open.spotify.com/track/1IWDzlzjmhKZQp3dqXfv6W?si=921149ec79a14fd8";
@@ -101,7 +101,7 @@
         if (ctx && analyser && !drawing) { drawing = true; draw(); }
     }
 
-    /* ---------- Music orb + White Christmas Twinkle & Snow ---------- */
+    /* ---------- Music orb + New Year Sparkle Layer ---------- */
     const style = document.createElement("style");
     style.textContent = `
         #music-orb {
@@ -127,7 +127,7 @@
             padding: 6px 10px; font-size: 13px;
             box-shadow: 0 6px 18px rgba(5, 3, 8, 0.75);
         }
-        #sanctuary-winter-layer {
+        #sanctuary-sparkle-layer {
             position: fixed;
             inset: 0;
             pointer-events: none;
@@ -137,51 +137,84 @@
         .sanctuary-twinkle {
             position: fixed;
             border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 0%, #f4efe8 52%, rgba(228, 217, 239, 0) 100%);
-            box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 16px rgba(244, 239, 232, 0.5);
+            background: radial-gradient(circle, var(--sparkle-core, #fffaf0) 0%, var(--sparkle-glow, #d5b978) 55%, rgba(213, 185, 120, 0) 100%);
+            box-shadow: 0 0 8px var(--sparkle-glow, rgba(213, 185, 120, 0.8)), 0 0 16px rgba(244, 239, 232, 0.45);
             pointer-events: none;
             z-index: 1;
-            animation: sanctuaryTwinklePulse var(--twinkle-dur, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+            animation: sanctuaryTwinklePulse var(--twinkle-dur, 3.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
         }
         @keyframes sanctuaryTwinklePulse {
             0%, 100% {
-                opacity: 0.22;
-                transform: scale(0.8);
+                opacity: 0.12;
+                transform: scale(0.65);
             }
             50% {
-                opacity: var(--twinkle-peak, 0.92);
-                transform: scale(1.22);
+                opacity: var(--twinkle-peak, 0.95);
+                transform: scale(1.25);
             }
         }
-        .sanctuary-snowflake {
+        .sanctuary-sparkle-star {
             position: fixed;
-            top: -12px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 30%, rgba(228, 217, 239, 0.75) 100%);
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+            background: var(--star-color, #f4efe8);
+            clip-path: polygon(
+                50% 0%, 61% 39%, 100% 50%, 61% 61%,
+                50% 100%, 39% 61%, 0% 50%, 39% 39%
+            );
+            filter: drop-shadow(0 0 6px var(--star-glow, rgba(213, 185, 120, 0.9)));
             pointer-events: none;
             z-index: 1;
-            will-change: transform;
-            animation: sanctuarySnowFall var(--fall-dur, 12s) linear var(--fall-delay, 0s) infinite;
+            will-change: transform, opacity;
+            animation: sanctuaryStarGlint var(--star-dur, 3.8s) ease-in-out var(--star-delay, 0s) infinite;
         }
-        @keyframes sanctuarySnowFall {
+        @keyframes sanctuaryStarGlint {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.35) rotate(0deg);
+            }
+            40% {
+                opacity: var(--star-peak, 0.92);
+                transform: scale(1.15) rotate(18deg);
+            }
+            65% {
+                opacity: 0.35;
+                transform: scale(0.8) rotate(32deg);
+            }
+        }
+        .sanctuary-sparkle-mote {
+            position: fixed;
+            bottom: -12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fffdf8 20%, var(--mote-color, rgba(213, 185, 120, 0.85)) 70%, rgba(213, 185, 120, 0) 100%);
+            box-shadow: 0 0 8px var(--mote-color, rgba(213, 185, 120, 0.65));
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform, opacity;
+            animation: sanctuarySparkleRise var(--rise-dur, 11s) ease-in-out var(--rise-delay, 0s) infinite;
+        }
+        @keyframes sanctuarySparkleRise {
             0% {
-                transform: translate3d(0, -14px, 0);
+                transform: translate3d(0, 12px, 0) scale(0.5);
                 opacity: 0;
             }
-            12% {
-                opacity: var(--flake-opacity, 0.75);
+            18% {
+                opacity: var(--mote-opacity, 0.8);
+                transform: translate3d(calc(var(--drift-x, 18px) * 0.3), -18vh, 0) scale(1.1);
             }
-            88% {
-                opacity: var(--flake-opacity, 0.75);
+            50% {
+                opacity: 0.3;
+                transform: translate3d(calc(var(--drift-x, 18px) * -0.2), -52vh, 0) scale(0.85);
+            }
+            75% {
+                opacity: var(--mote-opacity, 0.85);
+                transform: translate3d(calc(var(--drift-x, 18px) * 0.55), -78vh, 0) scale(1.15);
             }
             100% {
-                transform: translate3d(var(--drift-x, 24px), 104vh, 0);
+                transform: translate3d(var(--drift-x, 18px), -106vh, 0) scale(0.4);
                 opacity: 0;
             }
         }
         @media (prefers-reduced-motion: reduce) {
-            #sanctuary-winter-layer {
+            #sanctuary-sparkle-layer {
                 display: none !important;
             }
             #music-orb.playing {
@@ -192,55 +225,90 @@
 
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reducedMotion && document.body) {
-        const winterLayer = document.createElement("div");
-        winterLayer.id = "sanctuary-winter-layer";
-        winterLayer.setAttribute("aria-hidden", "true");
+        const sparkleLayer = document.createElement("div");
+        sparkleLayer.id = "sanctuary-sparkle-layer";
+        sparkleLayer.setAttribute("aria-hidden", "true");
 
         const isMobile = window.innerWidth < 768;
-        const flakeCount = isMobile ? 22 : 38;
-        const twinkleCount = isMobile ? 14 : 24;
+        const twinkleCount = isMobile ? 16 : 26;
+        const starCount = isMobile ? 10 : 18;
+        const moteCount = isMobile ? 16 : 28;
+
+        const palettes = [
+            { core: "#fffdf8", glow: "rgba(213, 185, 120, 0.85)" }, // antique champagne gold
+            { core: "#ffffff", glow: "rgba(244, 239, 232, 0.8)" },  // warm ivory white
+            { core: "#fff8fc", glow: "rgba(214, 174, 200, 0.72)" }  // soft plum-rose glint
+        ];
 
         for (let i = 0; i < twinkleCount; i++) {
-            const light = document.createElement("span");
-            light.className = "sanctuary-twinkle";
-            const size = 3 + ((i * 7) % 5);
+            const dot = document.createElement("span");
+            dot.className = "sanctuary-twinkle";
+            const p = palettes[i % palettes.length];
+            const size = 3 + ((i * 7) % 4);
             const left = ((i * 37 + 9) % 96) + 2;
-            const top = ((i * 29 + 7) % 88) + 4;
-            const dur = (2.6 + ((i * 11) % 30) / 10).toFixed(1) + "s";
+            const top = ((i * 29 + 7) % 90) + 3;
+            const dur = (2.1 + ((i * 11) % 26) / 10).toFixed(1) + "s";
             const delay = (((i * 13) % 25) / 10).toFixed(1) + "s";
-            const peak = (0.65 + ((i * 5) % 30) / 100).toFixed(2);
+            const peak = (0.7 + ((i * 5) % 28) / 100).toFixed(2);
 
-            light.style.width = size + "px";
-            light.style.height = size + "px";
-            light.style.left = left + "vw";
-            light.style.top = top + "vh";
-            light.style.setProperty("--twinkle-dur", dur);
-            light.style.setProperty("--twinkle-delay", "-" + delay);
-            light.style.setProperty("--twinkle-peak", peak);
-            winterLayer.appendChild(light);
+            dot.style.width = size + "px";
+            dot.style.height = size + "px";
+            dot.style.left = left + "vw";
+            dot.style.top = top + "vh";
+            dot.style.setProperty("--sparkle-core", p.core);
+            dot.style.setProperty("--sparkle-glow", p.glow);
+            dot.style.setProperty("--twinkle-dur", dur);
+            dot.style.setProperty("--twinkle-delay", "-" + delay);
+            dot.style.setProperty("--twinkle-peak", peak);
+            sparkleLayer.appendChild(dot);
         }
 
-        for (let i = 0; i < flakeCount; i++) {
-            const flake = document.createElement("span");
-            flake.className = "sanctuary-snowflake";
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement("span");
+            star.className = "sanctuary-sparkle-star";
+            const p = palettes[(i + 1) % palettes.length];
+            const size = 8 + ((i * 5) % 10);
+            const left = ((i * 43 + 11) % 94) + 3;
+            const top = ((i * 31 + 5) % 88) + 4;
+            const dur = (2.8 + ((i * 9) % 28) / 10).toFixed(1) + "s";
+            const delay = (((i * 17) % 35) / 10).toFixed(1) + "s";
+            const peak = (0.72 + ((i * 7) % 26) / 100).toFixed(2);
+
+            star.style.width = size + "px";
+            star.style.height = size + "px";
+            star.style.left = left + "vw";
+            star.style.top = top + "vh";
+            star.style.setProperty("--star-color", p.core);
+            star.style.setProperty("--star-glow", p.glow);
+            star.style.setProperty("--star-dur", dur);
+            star.style.setProperty("--star-delay", "-" + delay);
+            star.style.setProperty("--star-peak", peak);
+            sparkleLayer.appendChild(star);
+        }
+
+        for (let i = 0; i < moteCount; i++) {
+            const mote = document.createElement("span");
+            mote.className = "sanctuary-sparkle-mote";
+            const p = palettes[i % palettes.length];
             const size = 2.5 + ((i * 3) % 4);
             const left = ((i * 19 + 5) % 98) + 1;
-            const dur = (9 + ((i * 7) % 9)) + "s";
-            const delay = (((i * 17) % 120) / 10).toFixed(1) + "s";
-            const drift = ((i % 2 === 0 ? 1 : -1) * (14 + ((i * 11) % 26))) + "px";
-            const opacity = (0.45 + ((i * 7) % 40) / 100).toFixed(2);
+            const dur = (9 + ((i * 7) % 8)) + "s";
+            const delay = (((i * 17) % 110) / 10).toFixed(1) + "s";
+            const drift = ((i % 2 === 0 ? 1 : -1) * (12 + ((i * 11) % 24))) + "px";
+            const opacity = (0.55 + ((i * 7) % 35) / 100).toFixed(2);
 
-            flake.style.width = size + "px";
-            flake.style.height = size + "px";
-            flake.style.left = left + "vw";
-            flake.style.setProperty("--fall-dur", dur);
-            flake.style.setProperty("--fall-delay", "-" + delay);
-            flake.style.setProperty("--drift-x", drift);
-            flake.style.setProperty("--flake-opacity", opacity);
-            winterLayer.appendChild(flake);
+            mote.style.width = size + "px";
+            mote.style.height = size + "px";
+            mote.style.left = left + "vw";
+            mote.style.setProperty("--mote-color", p.glow);
+            mote.style.setProperty("--rise-dur", dur);
+            mote.style.setProperty("--rise-delay", "-" + delay);
+            mote.style.setProperty("--drift-x", drift);
+            mote.style.setProperty("--mote-opacity", opacity);
+            sparkleLayer.appendChild(mote);
         }
 
-        document.body.appendChild(winterLayer);
+        document.body.appendChild(sparkleLayer);
     }
 
     const orb = document.createElement("button");
